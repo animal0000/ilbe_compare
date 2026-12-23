@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>혐오의 말, 우리 교실에는 없도록 | 교실 벽 포스터</title>
+<meta name="viewer-name" content="교실 벽 포스터">
+<meta name="viewer-note" content="큰 글자 한 줄, 세 가지 문구를 골라 A3로 인쇄">
+<meta name="viewer-use" content="읽기 자료">
+<meta name="viewer-edition" content="2026 겨울 판">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}body{word-break:keep-all;overflow-wrap:anywhere}button{font:inherit;cursor:pointer}
+html,body{height:100%}body{--b:#ffd400;--k:#111;background:#cfcfca;color:var(--k);font:18px/1.5 "Pretendard Variable",Pretendard,sans-serif}:focus-visible{outline:4px solid #174ea6;outline-offset:3px}body.r{--b:#ff5b3a}body.g{--b:#7fe0b0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 16px}.bar button{min-height:46px;padding:0 18px;border:2px solid #111;border-radius:6px;background:none;font-weight:700}.bar [aria-pressed=true]{background:#111;color:#fff}
+.ps{width:min(100% - 24px,900px,calc((100dvh - 96px)*1.414));aspect-ratio:1.414;margin:0 auto 20px;background:var(--b);container-type:inline-size;position:relative;overflow:hidden}.ps h1{position:absolute;left:5cqw;bottom:3.4cqw;font:400 15.8cqw/1.08 "Black Han Sans",sans-serif;letter-spacing:-.025em}.ps em{font-style:normal;background:var(--k);color:var(--b);display:inline-block;line-height:1;padding:.4cqw 1.6cqw;margin:0 0 .6cqw -1.6cqw}.ps p{position:absolute;right:5cqw;top:4.6cqw;width:27cqw;text-align:right;font-weight:800;font-size:2.9cqw;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+@media(orientation:portrait){.ps{aspect-ratio:.707;width:min(100% - 24px,calc((100dvh - 150px)*.707))}.ps h1{font-size:20cqw}.ps p{width:60cqw;font-size:4.6cqw}}
+@media print{@page{size:A3 landscape;margin:0}.bar{display:none}html,body{background:none}.ps{width:420mm;height:297mm;aspect-ratio:auto;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.ps h1{font-size:15.8cqw}.ps p{width:27cqw;font-size:2.9cqw}}
+</style></head><body><div class="bar" role="group" aria-label="문구 고르기"><button data-c="" aria-pressed="true">아프게 하지 말자</button><button data-c="r" aria-pressed="false">뜻을 모르면</button><button data-c="g" aria-pressed="false">그 말은</button><button id="pr">인쇄하기</button></div><main class="ps"><p>혐오의 말, 우리 교실에는 없도록</p><h1 id="h"></h1></main><script>
+const T={'':'웃기려고<br><em>아프게</em><br>하지 말자',r:'뜻을<br>모르면<br><em>쓰지 말자</em>',g:'<em>그 말은</em><br>하지<br>말자'},h=document.getElementById('h');h.innerHTML=T[''];
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.c;h.innerHTML=T[b.dataset.c];document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x==b))});document.getElementById('pr').onclick=()=>print();
+</script></body></html>
