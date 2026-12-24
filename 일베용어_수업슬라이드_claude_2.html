@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1280, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>혐오의 말, 우리 교실에는 없도록 — Redesign Premium Slide</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
@@ -212,6 +212,18 @@
   .src { font-size: 0.62em; color: var(--text-subtle); margin-top: 16px; }
   .src::before { content: "출처 — "; color: var(--accent); font-weight: 700; }
 </style>
+<style data-phone>
+.stack,.stack body{height:auto!important;overflow:auto!important}.stack .reveal,.stack .reveal .slides{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;transform:none!important;margin:0!important;display:block!important;perspective:none!important;text-align:left}
+.stack .reveal{font-size:24px!important}.stack .reveal .slides>section{display:block!important;visibility:visible!important;position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;max-width:none!important;transform:none!important;opacity:1!important;padding:30px 20px 48px!important;margin:0!important;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);box-sizing:border-box;overflow:hidden}
+.stack .reveal *{max-width:100%!important;box-sizing:border-box;word-break:keep-all;overflow-wrap:anywhere}.stack .reveal h1{font-size:30px!important;line-height:1.3!important}.stack .reveal h2{font-size:25px!important;line-height:1.35!important}.stack .reveal h3{font-size:16px!important}.stack .reveal h4{font-size:18px!important;line-height:1.4!important}
+.stack .reveal :is(p,li,td,th,.bubble,.w,.meta,.sub){font-size:16px!important;line-height:1.6!important}.stack .reveal :is(p,li,td,th,.bubble,.w,.meta) *{font-size:inherit!important}.stack .reveal :is(.name,.chip,.src,.pgnum){font-size:14px!important}.stack .chalk{display:none!important}
+.stack :is(.card-grid,.two-col,.help-grid,.pattern-grid,.cover-grid,.split-columns){grid-template-columns:minmax(0,1fr)!important}.stack .reveal .slides section [style*="width"]{width:auto!important}.stack .cover .pgnum{display:none!important}.stack .reveal [style*="border-left"]{padding-left:14px!important}.stack .pgnum{bottom:14px!important;right:20px!important}
+.stack .reveal table,.stack .reveal tbody{display:block!important;width:auto!important}.stack .reveal thead{display:none!important}.stack .reveal tr{display:block!important;padding:10px 12px!important;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.stack .reveal td{display:block!important;padding:2px 0!important;border:0!important;white-space:normal!important;width:auto!important}
+</style>
+<script>
+/* 세로로 든 휴대전화에서는 슬라이드를 줄이지 않고 위에서 아래로 읽게 한다 */
+const phone=matchMedia('(max-width:700px) and (orientation:portrait)');if(phone.matches)document.documentElement.classList.add('stack');phone.addEventListener('change',()=>location.reload());
+</script>
 </head>
 <body>
 <div class="reveal">
@@ -495,7 +507,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
 <script>
-  Reveal.initialize({
+  if(!phone.matches)Reveal.initialize({
     hash: true,
     slideNumber: false,
     transition: 'fade',
