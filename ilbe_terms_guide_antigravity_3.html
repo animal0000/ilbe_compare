@@ -1076,7 +1076,8 @@
         <div class="no-results" id="noResults">
             <h3>데이터를 찾을 수 없습니다</h3>
             <p>검색어나 필터 설정을 변경하여 다른 조건을 시도해 보십시오.</p>
-        </div>
+    <button type="button" id="resetSearch" style="margin-top:14px;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">검색과 필터 지우기</button>
+  </div>
 
         <!-- Editorial Footer -->
         <footer>
@@ -1141,6 +1142,11 @@
         }
 
         searchInput.addEventListener('input', filterTerms);
+    document.getElementById('resetSearch').addEventListener('click', () => {
+      searchInput.value = '';
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      filterTerms(); searchInput.focus();
+    });
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {

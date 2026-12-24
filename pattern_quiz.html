@@ -1355,8 +1355,14 @@
         <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted); background: var(--card-bg); border-radius: var(--radius); border: 1px dashed var(--card-border);">
           <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
           <p>검색 조건에 맞는 용어가 없습니다. 다른 검색어를 입력해보세요.</p>
+          <button type="button" id="resetSearch" style="margin-top:14px;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">검색과 필터 지우기</button>
         </div>
       `;
+      document.getElementById('resetSearch').addEventListener('click', () => {
+        dictSearch.value = ''; currentFilterCat = 'all';
+        tagChips.forEach(c => c.classList.toggle('active', c.dataset.cat === 'all'));
+        renderDict(); dictSearch.focus();
+      });
       return;
     }
 
@@ -1407,8 +1413,12 @@
     dictList.querySelectorAll('.btn-copy-alt, .btn-copy-line').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const textToCopy = e.target.dataset.copy;
-        navigator.clipboard.writeText(textToCopy).then(() => {
+        const old = btn.nextElementSibling;
+        if (old && old.classList.contains('copy-fail')) old.remove();
+        Promise.resolve().then(() => navigator.clipboard.writeText(textToCopy)).then(() => {
           showToast(`📋 복사 완료: "${textToCopy}"`);
+        }).catch(() => {
+          btn.insertAdjacentHTML('afterend', '<p class="copy-fail" role="alert" style="margin:8px 0 0;font-weight:700">복사하지 못했습니다. 문장을 직접 끌어서 고른 뒤 복사해 주세요.</p>');
         });
       });
     });

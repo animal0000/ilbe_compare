@@ -898,7 +898,8 @@
     <div class="no-results" id="noResults">
         <h3>🔍 검색 및 필터와 일치하는 용어가 없습니다.</h3>
         <p>철자나 띄어쓰기를 확인하시거나 다른 검색어를 입력해 보세요.</p>
-    </div>
+    <button type="button" id="resetSearch" style="margin-top:14px;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">검색과 필터 지우기</button>
+  </div>
 
     <footer>
         <p>© 2026 올바른 언어 교육 프로젝트 — 청소년들의 자아감과 민주적 가치 함양을 돕기 위해 학부모와 교육자가 공유하는 자료입니다.</p>
@@ -945,6 +946,11 @@
         }
 
         searchInput.addEventListener('input', filterTerms);
+    document.getElementById('resetSearch').addEventListener('click', () => {
+      searchInput.value = '';
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      filterTerms(); searchInput.focus();
+    });
         filterBtns.forEach(btn => btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');

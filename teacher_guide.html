@@ -602,10 +602,13 @@
   function copyScript(id) {
     const el = document.getElementById(id);
     const text = el.innerText.replace('교사 권장 응답 발화:\n', '');
-    navigator.clipboard.writeText(text).then(() => {
+    const old = document.getElementById(id + '-fail');
+    if (old) old.remove();
+    Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => {
       alert('교사 권장 발화 스크립트가 클립보드에 복사되었습니다.');
     }).catch(err => {
       console.error('복사 실패:', err);
+      el.insertAdjacentHTML('afterend', `<p id="${id}-fail" role="alert" style="margin:8px 0 0;font-weight:700">복사하지 못했습니다. 문장을 직접 끌어서 고른 뒤 복사해 주세요.</p>`);
     });
   }
 </script>
